@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06101d">
+  <meta name="description" content="Una experiencia de cumpleaños inspirada en las eras de Miley Cyrus y Hannah Montana.">
+  <title>Hannah Montana ✦ Birthday Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="hannah-mode">
+  <div class="ambient" aria-hidden="true">
+    <video
+    id="eraBackground"
+    class="shooting-stars-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    src="videos/Lluvia_fugaz.mp4"
+    data-hannah-src="videos/Lluvia_fugaz.mp4"
+    data-miley-src="videos/Lluvia_fugaz1.mp4">
+</video>
+    <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+    <div class="laser laser-one"></div><div class="laser laser-two"></div><div class="laser laser-three"></div>
+    <div class="starfield" id="starfield"></div>
+    <img class="style-moon" src="imagenes/luna-referencia.jpg" alt="Luna azul de referencia" aria-hidden="true">
+    <img class="style-kuromi" src="imagenes/kuromi-referencia.png" alt="Kuromi de referencia" aria-hidden="true">
+  </div>
+
+  <div class="intro" id="cinematicIntro" aria-label="Introducción de la experiencia">
+    <div class="intro-orbit"><span class="orbit-star">✦</span></div>
+    <p class="eyebrow">UN DIA ESPECIAL</p>
+    <h1>UN REGALO<br><span>HECHO PARA TI</span></h1>
+    <p class="intro-copy">Para Alexandra con mucho cariño</p>
+    <button class="primary-button" id="enterExperience">Pulsa Para Entrar <span>✦</span></button>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-star">✦</span><span>BIENVENIDA <small>ALEXANDRA</small></span></a>
+    <div class="stage-controls" aria-label="Controles del espectáculo">
+      <button class="control-button music-control" id="musicBtn" type="button" aria-label="Reproducir canción de la era actual"><span class="control-symbol">♫</span><span id="musicText">REPRODUCIR</span><span class="music-equalizer" id="musicEqualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <label class="volume-control" for="volumeSlider"><span aria-hidden="true">🔊</span><input id="volumeSlider" type="range" min="0" max="100" value="55" aria-label="Volumen de música"><output id="volumeValue">35%</output></label>
+      <button class="control-button era-button" id="eraBtn" type="button"><span class="control-symbol">✦</span><span id="eraText">CAMBIAR ESTILO</span></button>
+      <button class="control-button effects-toggle" id="effectsToggle" type="button" aria-pressed="true"><span class="control-symbol">✧</span><span id="effectsText">DESACTIVAR EFECTOS</span></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero section-shell">
+      <div class="hero-kicker"><span class="live-dot"></span> HAPPY BIRTHDAY· EDITION</div>
+      <div class="hero-star-wrap" aria-hidden="true"><div class="hero-star-ring"></div><div class="hero-star">✦</div><div class="hero-star-glint">✧</div></div>
+      <h1 class="hero-title" id="mainTitle">FELIZ CUMPLEAÑOS<br><span>ALEXANDRA</span><em class="birthday-name">QUE LA PASES BIEN</em></h1>
+    </section>
+
+    
+  
+
+    <section class="letter-section section-shell" id="carta">
+      <div class="section-heading"><p class="eyebrow"></p><h2>Un mensaje para ti</h2><p></p></div>
+      <button class="envelope-wrapper" id="envelopeContainer" type="button" aria-expanded="false" aria-label="Abrir la carta de cumpleaños">
+        <span class="envelope-glow"></span><span class="envelope-back"></span><span class="letter-paper"><span class="letter-topline">DE: EMANUEL</span><span class="letter-sparkle">✦</span><strong>Feliz cumpleaños, Alexandra</strong><span class="letter-message">Hoy es el día perfecto para recordarte lo increíble que eres. Que la pases muy bien en tu cumpleaños; te deseo lo mejor del mundo, que se cumplan todos tus sueños,que la vida te siga regalando momentos y cosas lindas como tú</span><span class="letter-signature">Con todo mi cariño, para Alexandra ♡</span></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal" id="envelopeSeal">✦</span>
+      </button>
+      <p class="tap-hint" id="envelopeHint">TOCA LA CARTA PARA ABRIR</p>
+    </section>
+
+    <audio id="felicidadesAudio"
+       src="audio/felicidades.mp3"
+       preload="auto"></audio>
+
+    <section class="setlist-section section-shell">
+
+    <div class="section-heading">
+        <p class="eyebrow">BEHIND THE MUSIC</p>
+        <h2>EVENTOS DE CUMPLEÑOS <span>♫</span></h2>
+        <p>Voltea cada tarjeta para descubrir algo diferente.</p>
+    </div>
+
+    <div class="flip-grid">
+
+        <!-- 01. FLOWERS: ESCENARIO -->
+        <button class="flip-card flip-effect-horizontal"
+                type="button"
+                aria-label="Descubrir escenario de Flowers"
+                aria-pressed="false">
+
+            <span class="flip-inner">
+
+                <span class="flip-front">
+                    <span class="card-number">01 / FIRST</span>
+                    <span class="card-icon">🎂</span>
+                    <strong>AUDIO DE FELICITACIONES</strong>
+                    <small>TOCA PARA ESCUCHAR</small>
+                </span>
+
+                <span class="flip-back scene-back">
+
+                    <span class="mini-scene concert-scene">
+
+                        <span class="spotlight spotlight-one"></span>
+                        <span class="spotlight spotlight-two"></span>
+                        <span class="spotlight spotlight-three"></span>
+
+                        <span class="concert-glow"></span>
+
+                        <span class="concert-platform"></span>
+
+                        <span class="concert-mic"></span>
+
+                        <span class="concert-equalizer">
+                            <i></i><i></i><i></i><i></i>
+                            <i></i><i></i><i></i><i></i>
+                            <i></i>
+                        </span>
+
+                        <span class="scene-caption">
+                            LIVE STAGE ✦
+                        </span>
+
+                    </span>
+
+                </span>
+
+            </span>
+        </button>
+
+
+        <!-- 02. THE CLIMB: UNIVERSO -->
+        <button class="flip-card flip-effect-vertical"
+                type="button"
+                aria-label="Descubrir universo de The Climb"
+                aria-pressed="false">
+
+            <span class="flip-inner">
+
+                <span class="flip-front">
+                    <span class="card-number">02 / SECOND</span>
+                    <span class="card-icon">✧</span>
+                    <strong>PIDE TU DESEO</strong>
+                    <small>TOCA PARA VER</small>
+                </span>
+
+                <span class="flip-back scene-back">
+
+                    <span class="mini-scene space-scene">
+
+                        <span class="space-glow"></span>
+
+                        <i class="space-star star-a">✦</i>
+                        <i class="space-star star-b">✧</i>
+                        <i class="space-star star-c">✦</i>
+                        <i class="space-star star-d">✧</i>
+                        <i class="space-star star-e">✦</i>
+                        <i class="space-star star-f">✧</i>
+
+                        <span class="space-planet"></span>
+
+                        <span class="shooting-star"></span>
+
+                        <span class="star-staircase">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </span>
+
+                        <span class="summit-star">✦</span>
+
+                        <span class="scene-caption">
+                            FOLLOW THE STARS ✦
+                        </span>
+
+                    </span>
+
+                </span>
+
+            </span>
+        </button>
+
+
+        <!-- 03. PLASTIC HEARTS: CÁMARA -->
+        <button class="flip-card flip-effect-diagonal"
+                type="button"
+                aria-label="Descubrir fotografía de Plastic Hearts"
+                aria-pressed="false">
+
+            <span class="flip-inner">
+
+                <span class="flip-front">
+                    <span class="card-number">03 / THIRD</span>
+                    <span class="card-icon">♡</span>
+                    <strong>GUARDA UN RECUERDO</strong>
+                    <small>TOCA PARA TOMAR UNA FOTO</small>
+                </span>
+
+                <span class="flip-back scene-back">
+
+                    <span class="mini-scene camera-scene">
+
+                        <span class="camera-flash"></span>
+
+                        <span class="instant-photo">
+                            <span class="instant-photo-image">
+                                <i>✦</i>
+                                <i>✧</i>
+                                <i>✦</i>
+                            </span>
+                            <span class="instant-photo-bottom"></span>
+                        </span>
+
+                        <span class="camera-body">
+                            <span class="camera-viewfinder"></span>
+                            <span class="camera-lens">
+                                <i></i>
+                            </span>
+                            <span class="camera-button"></span>
+                        </span>
+
+                        <span class="scene-caption">
+                            INSTANT MEMORY ✦
+                        </span>
+
+                    </span>
+
+                </span>
+
+            </span>
+        </button>
+
+    </div>
+    <!-- EXPERIENCIA DE FOTOGRAFÍA -->
+<div class="camera-memory-panel" id="cameraMemoryPanel" hidden>
+
+    <h3>GUARDEMOS ESTE RECUERDO ♡</h3>
+
+    <p>
+        Activa tu cámara cuando estés lista y toma una fotografía
+        para recordar este momento.
+    </p>
+
+    <p class="camera-privacy-note">
+        Tu cámara solo se activa cuando tú lo autorizas.
+        La fotografía no se envía ni se guarda automáticamente.
+    </p>
+
+    <button id="openBirthdayCamera" type="button">
+        <span>📸</span> ACTIVAR CÁMARA
+    </button>
+
+    <div id="cameraCaptureArea" hidden>
+
+        <video id="birthdayCameraPreview"
+               autoplay
+               playsinline
+               muted></video>
+
+        <div class="camera-action-buttons">
+
+            <button id="captureBirthdayPhoto" type="button">
+                TOMAR FOTOGRAFÍA
+            </button>
+
+            <button id="closeBirthdayCamera" type="button">
+                APAGAR CÁMARA
+            </button>
+
+        </div>
+
+    </div>
+
+    <img id="birthdayCapturedPhoto"
+         alt="Fotografía de recuerdo"
+         hidden>
+
+    <a id="downloadBirthdayPhoto"
+       download="recuerdo-alexandra.png"
+       hidden>
+        DESCARGAR MI RECUERDO
+    </a>
+
+    <p id="cameraPermissionMessage" role="status" aria-live="polite">
+    </p>
+
+    <canvas id="birthdayPhotoCanvas" hidden></canvas>
+
+</div>
+</section>
+
+    <section class="memories-section section-shell">
+      <div class="section-heading"><p class="eyebrow">THREE LITTLE</p><h2>MEMORIES</h2></div>
+      <div class="memory-stage">
+        <button class="round-arrow" id="prevBtn" type="button" aria-label="Mensaje anterior">‹</button>
+        <div class="memory-window"><div class="memory-track" id="carouselTrack">
+          <article class="memory-card"><span class="memory-index">MEMORY 01</span><div class="memory-symbol">✿</div><h3>TU AÑO</h3><p>Que nunca te falten motivos para sonreír ni personas que valoren lo especial que eres. ¡Feliz cumpleaños!</p><span class="memory-footer">HAPPY BIRTHDAY ✦</span></article>
+          <article class="memory-card"><span class="memory-index">MEMORY 02</span><div class="memory-symbol">☾</div><h3>LO MEJOR</h3><p>Te deseo un año lleno de salud, risas, tranquilidad y nuevas aventuras que te hagan muy feliz.</p><span class="memory-footer">GOOD VIBES ✦</span></article>
+          <article class="memory-card"><span class="memory-index">MEMORY 03</span><div class="memory-symbol">☀</div><h3>FELIZ DÍA</h3><p> Cada momento compartido y todo lo que has logrado hasta hoy es parte de la persona tan increíble que eres.</p><span class="memory-footer">CELEBRATE YOU ✦</span></article>
+        </div></div>
+        <button class="round-arrow" id="nextBtn" type="button" aria-label="Mensaje siguiente">›</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"><button class="active" aria-label="Ir al mensaje 1"></button><button aria-label="Ir al mensaje 2"></button><button aria-label="Ir al mensaje 3"></button></div>
+    </section>
+
+    <section class="gallery-section section-shell" id="galeria">
+      <div class="section-heading"><p class="eyebrow">DEDICATIONS</p><h2>GALLERY <span>✧</span></h2><p>Toca una foto para verla más de cerca.</p></div>
+      <div class="gallery-grid">
+        <button class="photo-card photo-one" type="button" data-full="imagenes/foto1.jpg" aria-label="Ampliar foto de la galería"><span class="photo-frame"><img src="imagenes/foto1.jpg" alt="Recuerdo de la primera era" loading="lazy"><span class="photo-placeholder">✦<small>YOUR PHOTO HERE</small></span></span><span class="photo-caption">BRIGHT ERA <b>♡</b></span></button>
+        <button class="photo-card photo-two" type="button" data-full="imagenes/foto2.jpg" aria-label="Ampliar foto de la galería"><span class="photo-frame"><img src="imagenes/foto2.jpg" alt="Recuerdo de la segunda era" loading="lazy"><span class="photo-placeholder">☾<small>YOUR PHOTO HERE</small></span></span><span class="photo-caption">MIDNIGHT SKY <b>✧</b></span></button>
+        <video
+         src="imagenes/foto3.mp4"
+         controls
+         muted
+         playsinline
+         preload="metadata">
+       </video>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="bgMusic" loop preload="metadata" data-miley-src="audio/angels-like-you.mp3" data-hannah-src="audio/wherever-i-go.mp3" src="audio/wherever-i-go.mp3"></audio>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button id="closeLightbox" type="button" aria-label="Cerrar foto">×</button><img id="lightboxImage" src="" alt="Foto ampliada"><p id="lightboxCaption"></p></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
