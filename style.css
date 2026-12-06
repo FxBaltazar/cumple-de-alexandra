@@ -2103,3 +2103,52 @@ body.no-effects .ambient .laser {
         animation: none !important;
     }
 }
+/* =========================================
+   OPTIMIZACIÓN DE RENDIMIENTO PARA MÓVILES
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    /* Video de fondo */
+    .ambient .shooting-stars-video {
+        filter: none;
+        opacity: .48;
+    }
+
+    /* Nebulosas más ligeras */
+    .ambient .nebula {
+        filter: blur(28px);
+        opacity: .16;
+        mix-blend-mode: normal;
+    }
+
+    /* Láseres conservan su color y movimiento */
+    .ambient .laser {
+        mix-blend-mode: normal;
+        opacity: .55;
+    }
+
+    .ambient .laser-one {
+        filter: drop-shadow(0 0 5px rgba(0,207,255,.65));
+    }
+
+    .ambient .laser-two {
+        filter: drop-shadow(0 0 5px rgba(255,49,91,.65));
+    }
+
+    .ambient .laser-three {
+        filter: drop-shadow(0 0 5px rgba(155,120,255,.6));
+    }
+
+    .ambient .laser::after {
+        filter: blur(5px);
+        opacity: .4;
+    }
+
+    /* Barra superior sin desenfoque pesado */
+    .topbar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(9, 4, 17, .96);
+    }
+}
