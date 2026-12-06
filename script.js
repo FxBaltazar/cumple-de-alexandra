@@ -546,7 +546,7 @@ if (starfield && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // Cantidad equilibrada para móviles y pantallas grandes.
   const isMobile = window.innerWidth < 600;
-  const count = isMobile ? 30 : 48;
+  const count = isMobile ? 14 : 48;
 
   for (let i = 0; i < count; i++) {
     const star = document.createElement('span');
