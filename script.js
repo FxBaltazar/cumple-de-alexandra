@@ -313,9 +313,7 @@
   // --------------------------------------------------
 
   const birthdayAudio = $('#felicidadesAudio');
-  const cameraMemoryPanel = $('#cameraMemoryPanel');
   let birthdayOriginalMusicVolume = null;
-  let birthdayCameraStream = null;
 
   function lowerMusicForBirthday() {
     if (!music) return;
@@ -367,155 +365,30 @@
     showToast('No se pudo cargar audio/Felicidades.mp3. Comprueba el nombre del archivo.');
   });
 
-  // --------------------------------------------------
-  // CÁMARA Y FOTOGRAFÍA PRIVADA EN EL DISPOSITIVO
-  // --------------------------------------------------
 
-  const openCameraButton = $('#openBirthdayCamera');
-  const captureCameraButton = $('#captureBirthdayPhoto');
-  const closeCameraButton = $('#closeBirthdayCamera');
-  const cameraPreview = $('#birthdayCameraPreview');
-  const cameraCaptureArea = $('#cameraCaptureArea');
-  const capturedPhoto = $('#birthdayCapturedPhoto');
-  const downloadPhoto = $('#downloadBirthdayPhoto');
-  const photoCanvas = $('#birthdayPhotoCanvas');
-  const cameraMessage = $('#cameraPermissionMessage');
-
-  async function startBirthdayCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      if (cameraMessage) {
-        cameraMessage.textContent = 'Tu navegador no permite acceder a la cámara desde esta dirección. Abre la página mediante HTTPS o localhost.';
-      }
-      return;
-    }
-
-    try {
-      if (cameraMessage) cameraMessage.textContent = 'Esperando permiso para utilizar la cámara...';
-
-      birthdayCameraStream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          facingMode: { ideal: 'user' },
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        }
-      });
-
-      cameraPreview.srcObject = birthdayCameraStream;
-      await cameraPreview.play();
-
-      if (cameraCaptureArea) cameraCaptureArea.hidden = false;
-      if (openCameraButton) openCameraButton.hidden = true;
-      if (cameraMessage) cameraMessage.textContent = 'Cámara activa. Cuando estés lista, toma tu fotografía.';
-    } catch (error) {
-      stopBirthdayCamera();
-
-      if (cameraMessage) {
-        if (error.name === 'NotAllowedError') {
-          cameraMessage.textContent = 'No se concedió permiso para utilizar la cámara. Puedes continuar sin tomar una foto.';
-        } else if (error.name === 'NotFoundError') {
-          cameraMessage.textContent = 'No encontramos una cámara disponible en este dispositivo.';
-        } else {
-          cameraMessage.textContent = 'No fue posible activar la cámara. Comprueba que no esté siendo utilizada por otra aplicación.';
-        }
-      }
-
-      console.error('Error de cámara:', error);
-    }
-  }
-
-  function takeBirthdayPhoto() {
-    if (!cameraPreview?.videoWidth || !birthdayCameraStream || !photoCanvas) {
-      if (cameraMessage) cameraMessage.textContent = 'La cámara todavía no está preparada.';
-      return;
-    }
-
-    const width = cameraPreview.videoWidth;
-    const height = cameraPreview.videoHeight;
-    photoCanvas.width = width;
-    photoCanvas.height = height;
-
-    const context = photoCanvas.getContext('2d');
-    if (!context) return;
-
-    context.drawImage(cameraPreview, 0, 0, width, height);
-
-    // La fotografía se conserva en memoria local de esta página.
-    const photoData = photoCanvas.toDataURL('image/png');
-    capturedPhoto.src = photoData;
-    capturedPhoto.hidden = false;
-    downloadPhoto.href = photoData;
-    downloadPhoto.hidden = false;
-
-    if (cameraMessage) {
-      cameraMessage.textContent = '¡Fotografía tomada! Tu recuerdo está listo. Puedes descargarlo cuando quieras.';
-    }
-  }
-
-  function stopBirthdayCamera() {
-    if (birthdayCameraStream) {
-      birthdayCameraStream.getTracks().forEach(track => track.stop());
-      birthdayCameraStream = null;
-    }
-
-    if (cameraPreview) {
-      cameraPreview.pause();
-      cameraPreview.srcObject = null;
-    }
-
-    if (cameraCaptureArea) cameraCaptureArea.hidden = true;
-    if (openCameraButton) openCameraButton.hidden = false;
-  }
-
-  openCameraButton?.addEventListener('click', startBirthdayCamera);
-  captureCameraButton?.addEventListener('click', takeBirthdayPhoto);
-  closeCameraButton?.addEventListener('click', () => {
-    stopBirthdayCamera();
-    if (cameraMessage) cameraMessage.textContent = 'La cámara está apagada. Tu fotografía sigue disponible.';
-  });
-
-  window.addEventListener('pagehide', stopBirthdayCamera);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && birthdayCameraStream) {
-      stopBirthdayCamera();
-      if (cameraMessage) cameraMessage.textContent = 'La cámara se apagó al salir de la página.';
-    }
-  });
 
   // --------------------------------------------------
   // VOLTEO DE LAS TRES TARJETAS
   // --------------------------------------------------
 
   $$('.flip-card').forEach((card, index) => {
-    card.addEventListener('click', () => {
-      const isOpening = !card.classList.contains('flipped');
-      card.classList.toggle('flipped', isOpening);
-      card.setAttribute('aria-pressed', String(isOpening));
+  card.addEventListener('click', () => {
+    const isOpening = !card.classList.contains('flipped');
 
-      if (index === 0) {
-        if (isOpening) playBirthdayAudio();
-        else stopBirthdayAudio();
-      } else if (isOpening) {
+    card.classList.toggle('flipped', isOpening);
+    card.setAttribute('aria-pressed', String(isOpening));
+
+    if (index === 0) {
+      if (isOpening) {
+        playBirthdayAudio();
+      } else {
         stopBirthdayAudio();
       }
-
-      // Si se abre otra tarjeta, cerrar cualquier cámara que siga activa.
-      if (index !== 2 && isOpening && cameraMemoryPanel && !cameraMemoryPanel.hidden) {
-        stopBirthdayCamera();
-        cameraMemoryPanel.hidden = true;
-        if (cameraMessage) cameraMessage.textContent = '';
-      }
-
-      if (index === 2 && cameraMemoryPanel) {
-        cameraMemoryPanel.hidden = !isOpening;
-
-        if (!isOpening) {
-          stopBirthdayCamera();
-          if (cameraMessage) cameraMessage.textContent = '';
-        }
-      }
-    });
+    } else if (isOpening) {
+      stopBirthdayAudio();
+    }
   });
+});
 
   // --------------------------------------------------
   // CARRUSEL DE MEMORIES
