@@ -145,53 +145,32 @@
           </span>
         </button>
 
-        <!-- 03. FOTOGRAFÍA DE RECUERDO -->
-        <button class="flip-card flip-effect-diagonal" type="button" aria-label="Abrir la experiencia de fotografía" aria-pressed="false">
-          <span class="flip-inner">
-            <span class="flip-front">
-              <span class="card-number">03 / THIRD</span>
-              <span class="card-icon">♡</span>
-              <strong>GUARDA UN RECUERDO</strong>
-              <small>TOCA PARA TOMAR UNA FOTO</small>
-            </span>
-            <span class="flip-back scene-back">
-              <span class="mini-scene camera-scene">
-                <span class="camera-flash"></span>
-                <span class="instant-photo">
-                  <span class="instant-photo-image"><i>✦</i><i>✧</i><i>✦</i></span>
-                  <span class="instant-photo-bottom"></span>
-                </span>
-                <span class="camera-body">
-                  <span class="camera-viewfinder"></span>
-                  <span class="camera-lens"><i></i></span>
-                  <span class="camera-button"></span>
-                </span>
-                <span class="scene-caption">INSTANT MEMORY ✦</span>
-              </span>
-            </span>
-          </span>
-        </button>
+        
+       <!-- 03. RECUERDO ANIMADO -->
+<button class="flip-card flip-effect-diagonal" type="button" aria-label="Abrir recuerdo especial" aria-pressed="false">
+  <span class="flip-inner">
+    <span class="flip-front">
+      <span class="card-number">03 / THIRD</span>
+      <span class="card-icon">♡</span>
+      <strong>GUARDA UN RECUERDO</strong>
+      <small>TOCA PARA DESCUBRIR</small>
+    </span>
+    <span class="flip-back scene-back">
+      <span class="mini-scene camera-scene">
+        <img
+          src="imagenes/Pstll.gif"
+          alt="Recuerdo animado de cumpleaños"
+          style="width:100%;height:100%;object-fit:contain;"
+        >
+      </span>
+    </span>
+  </span>
+</button>
       </div>
 
-      <!-- EXPERIENCIA FOTOGRÁFICA -->
-      <div class="camera-memory-panel" id="cameraMemoryPanel" hidden>
-        <h3>GUARDEMOS ESTE RECUERDO ♡</h3>
-        <p>Activa tu cámara cuando estés lista y toma una fotografía para recordar este momento.</p>
-        <p class="camera-privacy-note">Tu cámara solo se activa cuando tú lo autorizas. La fotografía no se envía ni se guarda automáticamente.</p>
-        <button id="openBirthdayCamera" type="button"><span>📸</span> ACTIVAR CÁMARA</button>
-        <div id="cameraCaptureArea" hidden>
-          <video id="birthdayCameraPreview" autoplay playsinline muted></video>
-          <div class="camera-action-buttons">
-            <button id="captureBirthdayPhoto" type="button">TOMAR FOTOGRAFÍA</button>
-            <button id="closeBirthdayCamera" type="button">APAGAR CÁMARA</button>
-          </div>
-        </div>
-        <img id="birthdayCapturedPhoto" alt="Fotografía de recuerdo" hidden>
-        <a id="downloadBirthdayPhoto" download="recuerdo-alexandra.png" hidden>DESCARGAR MI RECUERDO</a>
-        <p id="cameraPermissionMessage" role="status" aria-live="polite"></p>
-        <canvas id="birthdayPhotoCanvas" hidden></canvas>
-      </div>
-    </section>
+      
+      
+        
 
     <section class="memories-section section-shell">
       <div class="section-heading"><p class="eyebrow">THREE LITTLE</p><h2>MEMORIES</h2></div>
